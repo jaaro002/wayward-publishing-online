@@ -1,12 +1,83 @@
 [
-{"title":"Florida Daydream, Euphoric Horizon: B-sides","artist":"dylAn","year":"2024","note":"Four songs, including Intertwined.","album":"7s7BRmmGuhr31hzsJYBSEF","color":"services"},
-{"title":"Florida Daydream, Euphoric Horizon: Side A","artist":"dylAn","year":"2024","note":"Three songs, with Jaden Smith on Seashells.","album":"6YeLBMvobMoZdBCQgVvGUs","color":"artists"},
-{"title":"don't ya know","artist":"dylAn","year":"2023","note":"Single.","album":"7vqrICxbpJdrreyMFfNoZv","color":"journal"},
-{"title":"Structure","artist":"dylAn","year":"2023","note":"Single.","album":"3n8wJdiYkflpF8H2Xgb1Af","color":"results"},
-{"title":"rehAb","artist":"dylAn","year":"2023","note":"Single.","album":"16OJKa8aNVfBq2Ix99hfqU","color":"records"},
-{"title":"tAk3 m3 bAq to thA bEAch","artist":"dylAn","year":"2021","note":"Single.","album":"4wNZOHyjaXYqiG1BOeB7oc","img":"take-me-back.jpg"},
-{"title":"Hilary Duff","artist":"dylAn","year":"2020","note":"Single.","album":"77b4bW4gH03arugHFgkmb8","color":"about"},
-{"title":"Woodland Hills","artist":"dylAn","year":"2019","note":"Four songs. Fly, with Quatho and Jaden Smith, has over 343,000 Spotify plays.","album":"1GUhOh5LRcBCpVeqoqSA8p","img":"woodland-hills.jpg"},
-{"title":"Fall Night 01","artist":"Green Twins","year":"2018","note":"Debut single.","album":"4tHxAT3bU4GXNTibgT0aqI","img":"fall-night-01.jpg"},
-{"title":"Alfreds Disguise","artist":"dylAn","year":"2018","note":"The first dylAn release with Wayward. Over 455,000 Spotify plays.","album":"5qHeWhSlROaWEcnpApF8AD","img":"alfreds-disguise.jpg"}
+ {
+  "title": "Florida Daydream, Euphoric Horizon: B-sides",
+  "artist": "dylAn",
+  "year": "2024",
+  "note": "Four songs, including Intertwined.",
+  "album": "7s7BRmmGuhr31hzsJYBSEF",
+  "color": "services"
+ },
+ {
+  "title": "Florida Daydream, Euphoric Horizon: Side A",
+  "artist": "dylAn",
+  "year": "2024",
+  "note": "Three songs, with Jaden Smith on Seashells.",
+  "album": "6YeLBMvobMoZdBCQgVvGUs",
+  "color": "artists",
+  "img": "side-a.jpg"
+ },
+ {
+  "title": "don't ya know",
+  "artist": "dylAn",
+  "year": "2023",
+  "note": "Single.",
+  "album": "7vqrICxbpJdrreyMFfNoZv",
+  "color": "journal"
+ },
+ {
+  "title": "Structure",
+  "artist": "dylAn",
+  "year": "2023",
+  "note": "Single.",
+  "album": "3n8wJdiYkflpF8H2Xgb1Af",
+  "color": "results"
+ },
+ {
+  "title": "rehAb",
+  "artist": "dylAn",
+  "year": "2023",
+  "note": "Single.",
+  "album": "16OJKa8aNVfBq2Ix99hfqU",
+  "color": "records"
+ },
+ {
+  "title": "tAk3 m3 bAq to thA bEAch",
+  "artist": "dylAn",
+  "year": "2021",
+  "note": "Single.",
+  "album": "4wNZOHyjaXYqiG1BOeB7oc",
+  "img": "take-me-back.jpg"
+ },
+ {
+  "title": "Hilary Duff",
+  "artist": "dylAn",
+  "year": "2020",
+  "note": "Single.",
+  "album": "77b4bW4gH03arugHFgkmb8",
+  "color": "about"
+ },
+ {
+  "title": "Woodland Hills",
+  "artist": "dylAn",
+  "year": "2019",
+  "note": "Four songs. Fly, with Quatho and Jaden Smith, has over 343,000 Spotify plays.",
+  "album": "1GUhOh5LRcBCpVeqoqSA8p",
+  "img": "woodland-hills.jpg"
+ },
+ {
+  "title": "Fall Night 01",
+  "artist": "Green Twins",
+  "year": "2018",
+  "note": "Debut single.",
+  "album": "4tHxAT3bU4GXNTibgT0aqI",
+  "img": "fall-night-01.jpg"
+ },
+ {
+  "title": "Alfreds Disguise",
+  "artist": "dylAn",
+  "year": "2018",
+  "note": "The first dylAn release with Wayward. Over 455,000 Spotify plays.",
+  "album": "5qHeWhSlROaWEcnpApF8AD",
+  "img": "alfreds-disguise.jpg"
+ }
 ]

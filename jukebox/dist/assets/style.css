@@ -23,7 +23,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit;text-underline-offset:3px}img{ma
 .rec::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,#fff0 0 8%,#ffffff38 12%,#fff0 17% 56%,#ffffff2b 62%,#fff0 67%)}
 .lab{position:absolute;inset:32%;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-content:center;text-align:center;font:clamp(11px,1.25em,22px)/1 Shrikhand,serif;box-shadow:inset 0 0 0 3px #0002,inset 0 0 0 5px #fff3}
 .lab span{display:block;padding-bottom:1.5em}.lab small{position:absolute;left:0;right:0;bottom:17%;font:700 .62em "Courier Prime",monospace}
-.lab::after{content:"";position:absolute;inset:45%;border-radius:50%;background:var(--sky);box-shadow:inset 0 2px 3px #0008}
+.lab img{width:5.2em;max-width:none}.lab:has(img) span{padding:0}.lab:has(img)::after{display:none}.lab::after{content:"";position:absolute;inset:45%;border-radius:50%;background:var(--sky);box-shadow:inset 0 2px 3px #0008}
 .spin .lab,.spin .lab span{animation:s 2.6s linear infinite}.spin .lab span{animation:none}
 @keyframes s{to{transform:rotate(360deg)}}
 .arm{position:absolute;z-index:2;transform-origin:78% 14%;transition:transform .5s cubic-bezier(.5,0,.3,1);pointer-events:none;filter:drop-shadow(4px 7px 3px #0006)}
