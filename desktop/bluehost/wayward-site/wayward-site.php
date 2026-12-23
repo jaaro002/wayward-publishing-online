@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Wayward Publishing Site
  * Description: Puts the Wayward Publishing desktop site at /wayward/ on this website. Your theme, pages and posts are not touched. Deactivate to take it down.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Jackson Aaron
  * Requires PHP: 7.4
  */
 defined( 'ABSPATH' ) || exit;
 
-const WAYWARD_SITE_VERSION = '1.0.0';
+const WAYWARD_SITE_VERSION = '1.0.1';
 const WAYWARD_SITE_MARK    = '.wayward-site'; // Only a folder holding this file is ever changed or removed.
 
 function wayward_site_dir() {
@@ -25,8 +25,12 @@ function wayward_site_copy( $from, $to ) {
 		if ( ! $ok ) {
 			return false;
 		}
+		if ( is_file( "$to/$f" ) ) {
+			chmod( "$to/$f", 0644 );
+		}
 	}
-	return true;
+	// wp_mkdir_p copies the parent's mode. On cPanel hosts public_html is 0750, which locks the web server out of new folders.
+	return chmod( $to, 0755 );
 }
 
 function wayward_site_remove( $dir ) {
