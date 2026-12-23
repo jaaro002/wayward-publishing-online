@@ -1,0 +1,15 @@
+[
+ {"slug":"dylan","name":"dylAn","kind":"Indie pop and alternative hip-hop","img":"dylan-portrait.jpg","alt":"dylAn sitting outdoors at dusk, dreadlocks across the face"},
+ {"slug":"green-twins","name":"Green Twins","kind":"Indie group","img":"fall-night-01.jpg","alt":"Cover of Fall Night 01: two people holding each other in red light",
+  "body":"<p>An indie group whose debut single, <em>Fall Night 01</em>, came out with Wayward in June 2018.</p>","links":[["Listen on Spotify","https://open.spotify.com/album/4tHxAT3bU4GXNTibgT0aqI"]]},
+ {"slug":"canete","name":"Canete","kind":"Album","img":"canete.jpg","alt":"Canete album cover: a painted figure with an arm raised over the face, among loose leaf-like brushstrokes",
+  "body":"<p>Painted cover art for the Canete album, from the Wayward catalog.</p>","links":[]},
+ {"slug":"gion-carlo","name":"Gion Carlo","kind":"Facts Only","img":"facts-only.jpg","alt":"Facts Only cover: overlapping instant photos taken in a recording studio",
+  "body":"<p><em>Facts Only</em> comes wrapped in a collage of instant photos shot around a studio mic and drum kit. The sleeve also carries the name Cruzer Santana.</p>","links":[]},
+ {"slug":"okayche","name":"Okayché","kind":"EP","img":"hurt-everybody.jpg","alt":"Hurt Everybody Including You cover: a denim jacket seen from behind on a creased poster",
+  "body":"<p>The EP is <em>Hurt Everybody Including You</em>, with a cover built like a creased street poster.</p><p>Okayché also features on <em>Daydreams</em> by Sarah Skinner and <em>Lately</em> by TOFU, both 2017, and <em>Closure</em> by ShyMeetsGuy, 2019.</p>","links":[["Listen on Apple Music","https://music.apple.com/us/artist/okayche/1068531398"]]},
+ {"slug":"welsh","name":"Welsh","kind":"Single","img":"half-full.jpg","alt":"Half Full cover: an upturned glass drawn like an old print",
+  "body":"<p><em>Half Full</em>, produced by Jack Murphy.</p>","links":[["Listen on SoundCloud","https://soundcloud.com/njwelshy/half-full-prod-jack-murphy"]]},
+ {"slug":"liloceanwave","name":"liloceanwave","kind":"Hip-hop","img":"liloceanwave.jpg","alt":"liloceanwave artwork: a repeating pattern of glowing lights on black",
+  "body":"<p>Two singles in 2017: <em>No Competition</em>, then <em>Vibe with Her</em> that October.</p>","links":[["No Competition","https://music.apple.com/us/album/no-competition-single/1292475546"],["Vibe with Her","https://music.apple.com/us/album/vibe-with-her-single/1302856207"]]}
+]
