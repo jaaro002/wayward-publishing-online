@@ -1,0 +1,33 @@
+/* Corrections for how WordPress renders the design. */
+.bar a[aria-current],.bar a[aria-current] *,.bar a:hover,.bar a:hover *{color:#fff!important}
+.bar>.tabs{display:none}
+.word small mark{padding:0!important;background:none;color:inherit}
+@media(max-width:899px){.word small mark{color:#fff!important}}
+
+/* whole cards are clickable, as in the design */
+.grid li,.list li{position:relative}
+.grid li h2 a::after,.list li h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+
+/* journal lists */
+.list .wp-block-post-template{list-style:none;margin:0;padding:0}
+.list .wp-block-post{margin:0}
+.list .wp-block-query .wp-block-group>.wp-block-group{padding:15px 4px!important;position:relative}
+.list .wp-block-post-title{font-size:18px;line-height:1.25;font-stretch:100%;margin:0}
+.list .wp-block-post-date,.list .wp-block-query time{font-size:14px;margin-top:4px}
+.list .wp-block-post-excerpt,.list .wp-block-post-excerpt__excerpt{margin:6px 0 0!important;font-size:15px}
+.float .wp-block-post-featured-image img{height:auto}
+.list li:hover,.list li:hover *{background:#111;color:#fff!important}
+.list h3 a,.list a.wp-block-read-more{display:block;padding:0!important;border:0;background:none}
+.list .wp-block-read-more{position:absolute;inset:0;z-index:2;margin:0;background:none!important}
+.list .wp-block-query .wp-block-group>.wp-block-group{border-bottom:1.5px solid #111}
+.slv p{position:relative;z-index:1;margin:0}
+.grid a h2{text-decoration:none}
+.wp-block-post.post{max-width:none;margin:0}
+.by.wp-block-group{align-items:baseline;gap:0!important}.by.wp-block-group p{margin:0!important}
+.cmp>div>p{margin:0;display:contents}.cmp span{display:block}
+.grid figure{margin:0}.grid figure img{display:block}.grid p{margin:0!important}.grid h2{margin:10px 0 3px!important}
+.copy{padding:0;border:0}.copy button{min-height:46px;background:#111;color:#fff;border-radius:0}
+.by.wp-block-group p:first-child{margin-right:.3em!important}
+.copy button{display:inline-flex;align-items:center;justify-content:center}
+.two:has(.cmp){align-items:start!important}
+.ic a>b{padding:3px 0}.ic b mark{padding:0}

@@ -3,27 +3,30 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const make=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
 const P=window.PREVIEW,desk=$('.desk'),wide=matchMedia('(min-width:900px)');
 
-const clock=$('.bar time');
+// WordPress drops empty elements, so the clock may need creating.
+let clock=$('.bar time');if(!clock&&$('.bar')){clock=make('time');$('.bar').append(clock)}
 if(clock){const f=()=>{const d=new Date();clock.replaceChildren(make('i','',d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+'\u2002'),d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}))};f();setInterval(f,15000)}
 const tick=$('.tick');
 if(tick){const d=$('div',tick),c=d.cloneNode(true);c.ariaHidden='true';d.after(c);const b=make('button','','Stop');b.type='button';b.onclick=()=>{b.textContent=tick.classList.toggle('stop')?'Run':'Stop'};tick.append(b)}
 
-addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent='Press and hold the address to copy'}});
+addEventListener('click',async e=>{const b=e.target.closest('button.copy,.float .copy button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy||b.dataset.blocksEngineCopyText);b.textContent='Copied'}catch{b.textContent='Press and hold the address to copy'}});
 
 if(desk){
-  const root=new URL('./',location.href),open=new Map();let z=100,n=0,tabs=$('.tabs');
+  const root=new URL('./',location.href),open=new Map();let z=100,n=0,tabs=$('.dock .tabs');
+  if(!tabs){tabs=make('div','tabs');$('.dock nav').before(tabs)}
   // A window's key is its path on the site, or its hash in the single-file preview.
   const key=a=>{
     if(P)return a.hash.length>1&&document.getElementById('t-'+a.hash.slice(1))?a.hash.slice(1):null;
     if(a.origin!==root.origin||!a.pathname.startsWith(root.pathname)||a.hash)return null;
-    const k=a.pathname.slice(root.pathname.length).replace(/index\.html$/,'');return k||null};
+    const k=a.pathname.slice(root.pathname.length).replace(/index\.html$/,'');return/^wp-|\.\w+$/.test(k)?null:k||null};
   const url=k=>P?'#'+(k||'home'):root.pathname+(k||'')+(location.protocol==='file:'?'index.html':'');
   const get=async k=>{
     if(P){const t=document.getElementById('t-'+k);return[t.dataset.t,t.content.cloneNode(true)]}
     const r=await fetch(url(k));if(!r.ok)throw r;
-    const d=new DOMParser().parseFromString(await r.text(),'text/html'),b=$('.win .body',d);
+    const d=new DOMParser().parseFromString(await r.text(),'text/html'),b=$('.win .body',d),css=$('#core-block-supports-inline-css',d);
+    if(css){const y=make('style','',css.textContent);document.head.append(y)}
     $$('[src],[href]',b).forEach(x=>{for(const q of['src','href'])if(x.hasAttribute(q)&&!/^(#|mailto:)/.test(x.getAttribute(q)))x.setAttribute(q,new URL(x.getAttribute(q),r.url).href)});
-    const f=document.createDocumentFragment();f.append(...b.childNodes);return[$('.win>header b',d).textContent,f]};
+    const f=document.createDocumentFragment();f.append(...b.childNodes);return[$('.win>header b',d).textContent.trim(),f]};
   const front=k=>{open.forEach((w,q)=>{w.el.classList.toggle('top',q===k);w.tab.classList.toggle('on',q===k)});const w=open.get(k);if(w){w.el.style.zIndex=++z;w.tab.scrollIntoView({block:'nearest',inline:'nearest'})}};
   const topKey=()=>[...open].sort((a,b)=>b[1].el.style.zIndex-a[1].el.style.zIndex)[0]?.[0];
   const shut=(k,hist=true)=>{const w=open.get(k);if(!w)return;w.el.remove();w.tab.remove();open.delete(k);const t=topKey();if(t)front(t);if(hist)history.replaceState(null,'',url(t&&!t.startsWith('play:')?t:''));(t?$('.body',open.get(t).el):w.from?.isConnected&&w.from)?.focus?.({preventScroll:true})};
@@ -45,7 +48,8 @@ if(desk){
 
   document.addEventListener('click',e=>{
     const a=e.target.closest('a');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    if(a.dataset.album&&!P){e.preventDefault();const f=make('iframe');f.src='https://open.spotify.com/embed/album/'+a.dataset.album;f.title='Spotify player';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';const k='play:'+a.dataset.album;if(open.has(k))front(k);else{const w=frame(k,a.dataset.title,f,a);$('.body',w).classList.add('player');w.style.height='432px'}return}
+    const album=a.dataset.album||a.href.match(/open\.spotify\.com\/album\/(\w+)/)?.[1];
+    if(album&&!P){e.preventDefault();const f=make('iframe');f.src='https://open.spotify.com/embed/album/'+album;f.title='Spotify player';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';const k='play:'+album;if(open.has(k))front(k);else{const w=frame(k,a.dataset.title||a.textContent.trim(),f,a);$('.body',w).classList.add('player');w.style.height='432px'}return}
     if(a.matches('.logo')){e.preventDefault();[...open.keys()].forEach(k=>shut(k,false));history.pushState(null,'',url(''));return}
     const k=key(a);if(k){e.preventDefault();show(k,a)}});
   addEventListener('keydown',e=>{if(e.key==='Escape'){const k=topKey();if(k)shut(k)}});

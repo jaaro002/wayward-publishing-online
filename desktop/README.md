@@ -10,3 +10,9 @@ A black and white computer desktop. Every icon is a normal link to a page; `src/
 To add an artist: add an entry to `artists.json`, a cover plus a 220px greyscale `t-<slug>.jpg` to `assets/`, and a position in `POS` in `build.py`.
 
 The earlier jukebox design is in `../jukebox/`.
+
+## WordPress
+
+1. `python3 build.py`, then import `dist/` with WordPress.com's static site import. Pages, posts and images become editable in WordPress.
+2. `sh wordpress/build.sh wayward-desktop.zip`, then upload that plugin. It opens pages as windows and adds the clock, ticker controls and Spotify player.
+3. The import does not carry journal categories over. Create Campaign notes, dylAn and Guides, assign the posts, and filter each list on the Journal page by its category.
